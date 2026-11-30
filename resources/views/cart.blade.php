@@ -67,11 +67,22 @@
                             <strong class="text-honda-red fs-5">{{ number_format($total, 0, ',', '.') }} đ</strong>
                         </div>
                         
+                        <form action="{{ route('checkout.vietqr') }}" method="POST" class="mb-2">
+                            @csrf
+                            <button type="submit" class="btn btn-danger text-white w-100 py-3 rounded-pill fw-bold shadow-sm" style="background-color: #cc0000;">
+                                <i class="fa-solid fa-qrcode me-2"></i>
+                                Thanh toán QR (Ngân hàng / MoMo)
+                            </button>
+                        </form>
+                        <p class="text-muted text-center small mb-3">
+                            Quét mã VietQR bằng App MoMo hoặc App Ngân hàng — tự động xác nhận ngay khi chuyển khoản.
+                        </p>
+
                         <form action="{{ route('checkout.momo') }}" method="POST">
                             @csrf
-                            <button type="submit" class="btn text-white w-100 py-3 rounded-pill fw-bold" style="background-color: #A50064;">
-                                <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png" width="25" class="me-2 rounded-circle bg-white p-1">
-                                Thanh toán qua Momo
+                            <button type="submit" class="btn btn-outline-secondary w-100 py-2 rounded-pill fw-semibold small">
+                                <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png" width="20" class="me-1 rounded-circle">
+                                Thanh toán MoMo (Sandbox Test)
                             </button>
                         </form>
                     </div>

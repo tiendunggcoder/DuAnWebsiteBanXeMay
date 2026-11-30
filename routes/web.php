@@ -25,7 +25,12 @@ Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
 Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
 
-// Nhóm định tuyến tích hợp thanh toán qua ví MoMo
+// Nhóm định tuyến tích hợp thanh toán trực tuyến (VietQR + SePay & MoMo)
+Route::post('/checkout/vietqr', [CheckoutController::class, 'vietqrPayment'])->name('checkout.vietqr')->middleware('auth');
+Route::get('/checkout/vietqr/{orderId}', [CheckoutController::class, 'showVietqrPage'])->name('checkout.vietqr.show')->middleware('auth');
+Route::get('/checkout/vietqr/{orderId}/status', [CheckoutController::class, 'checkVietqrStatus'])->name('checkout.vietqr.status')->middleware('auth');
+Route::post('/webhooks/sepay', [CheckoutController::class, 'sepayWebhook'])->name('webhooks.sepay');
+
 Route::post('/checkout/momo', [CheckoutController::class, 'momoPayment'])->name('checkout.momo')->middleware('auth');
 Route::get('/checkout/momo/return', [CheckoutController::class, 'momoReturn'])->name('checkout.momo.return')->middleware('auth');
 
